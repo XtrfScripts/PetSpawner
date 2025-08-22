@@ -1,0 +1,216 @@
+--// XTRF Old Spawner UI (Smaller Version)
+local Spawner = loadstring(game:HttpGet("https://raw.githubusercontent.com/iwantsom3/script/refs/heads/main/Niggggfd.lua"))()
+
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+
+-- ScreenGui
+local gui = Instance.new("ScreenGui")
+gui.Name = "XTRFSpawner"
+gui.ResetOnSpawn = false
+gui.Parent = LocalPlayer:WaitForChild("PlayerGui")
+
+-- Key Frame
+local keyFrame = Instance.new("Frame")
+keyFrame.Size = UDim2.new(0, 220, 0, 120)
+keyFrame.Position = UDim2.new(0.5, -110, 0.5, -60)
+keyFrame.BackgroundColor3 = Color3.fromRGB(70, 0, 100)
+keyFrame.Active = true
+keyFrame.Draggable = true
+keyFrame.Parent = gui
+
+local keyTitle = Instance.new("TextLabel")
+keyTitle.Size = UDim2.new(1, 0, 0, 30)
+keyTitle.BackgroundColor3 = Color3.fromRGB(50, 0, 80)
+keyTitle.Text = "ðŸ”‘ XTRF Old Spawner"
+keyTitle.TextColor3 = Color3.fromRGB(255,255,255)
+keyTitle.Font = Enum.Font.SourceSansBold
+keyTitle.TextSize = 16
+keyTitle.Parent = keyFrame
+
+local keyBox = Instance.new("TextBox")
+keyBox.Size = UDim2.new(1, -20, 0, 25)
+keyBox.Position = UDim2.new(0, 10, 0, 40)
+keyBox.PlaceholderText = "Enter Key"
+keyBox.Text = ""
+keyBox.TextSize = 14
+keyBox.BackgroundColor3 = Color3.fromRGB(100, 0, 140)
+keyBox.TextColor3 = Color3.fromRGB(255,255,255)
+keyBox.Parent = keyFrame
+
+local keyBtn = Instance.new("TextButton")
+keyBtn.Size = UDim2.new(0.5, -10, 0, 25)
+keyBtn.Position = UDim2.new(0.25, 0, 0, 80)
+keyBtn.Text = "Unlock"
+keyBtn.BackgroundColor3 = Color3.fromRGB(140, 0, 200)
+keyBtn.TextColor3 = Color3.fromRGB(255,255,255)
+keyBtn.TextSize = 14
+keyBtn.Parent = keyFrame
+
+-- Main Frame
+local mainFrame = Instance.new("Frame")
+mainFrame.Size = UDim2.new(0, 300, 0, 220)
+mainFrame.Position = UDim2.new(0.5, -150, 0.5, -110)
+mainFrame.BackgroundColor3 = Color3.fromRGB(60, 0, 90)
+mainFrame.Active = true
+mainFrame.Draggable = true
+mainFrame.Visible = false
+mainFrame.Parent = gui
+
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0, 30)
+title.BackgroundColor3 = Color3.fromRGB(40, 0, 70)
+title.Text = "ðŸ¾ XTRF Old Spawner"
+title.TextColor3 = Color3.fromRGB(255,255,255)
+title.Font = Enum.Font.SourceSansBold
+title.TextSize = 18
+title.Parent = mainFrame
+
+-- Tabs
+local tabs = {"Pet","Seed","Egg"}
+local tabButtons = {}
+local tabFrames = {}
+
+local function switchTab(tabName)
+    for _,frame in pairs(tabFrames) do
+        frame.Visible = false
+    end
+    tabFrames[tabName].Visible = true
+end
+
+for i,tabName in ipairs(tabs) do
+    local btn = Instance.new("TextButton")
+    btn.Size = UDim2.new(0.3, -8, 0, 25)
+    btn.Position = UDim2.new((i-1)*0.33+0.02, 0, 0, 35)
+    btn.Text = tabName
+    btn.BackgroundColor3 = Color3.fromRGB(100, 0, 150)
+    btn.TextColor3 = Color3.fromRGB(255,255,255)
+    btn.TextSize = 14
+    btn.Parent = mainFrame
+    tabButtons[tabName] = btn
+end
+
+-- Pet Tab
+local petFrame = Instance.new("Frame")
+petFrame.Size = UDim2.new(1, -20, 1, -70)
+petFrame.Position = UDim2.new(0, 10, 0, 65)
+petFrame.BackgroundTransparency = 1
+petFrame.Parent = mainFrame
+tabFrames["Pet"] = petFrame
+
+local petName = Instance.new("TextBox", petFrame)
+petName.Size = UDim2.new(1,0,0,25)
+petName.PlaceholderText = "Pet Name"
+petName.Position = UDim2.new(0,0,0,0)
+petName.BackgroundColor3 = Color3.fromRGB(90,0,130)
+petName.TextSize = 14
+petName.TextColor3 = Color3.fromRGB(255,255,255)
+
+local petKg = petName:Clone()
+petKg.PlaceholderText = "Pet KG"
+petKg.Position = UDim2.new(0,0,0,30)
+petKg.Parent = petFrame
+
+local petAge = petName:Clone()
+petAge.PlaceholderText = "Pet Age"
+petAge.Position = UDim2.new(0,0,0,60)
+petAge.Parent = petFrame
+
+local spawnPetBtn = Instance.new("TextButton", petFrame)
+spawnPetBtn.Size = UDim2.new(1,0,0,25)
+spawnPetBtn.Position = UDim2.new(0,0,0,95)
+spawnPetBtn.Text = "Spawn Pet"
+spawnPetBtn.BackgroundColor3 = Color3.fromRGB(150,0,200)
+spawnPetBtn.TextColor3 = Color3.fromRGB(255,255,255)
+spawnPetBtn.TextSize = 14
+
+spawnPetBtn.MouseButton1Click:Connect(function()
+    if petName.Text ~= "" then
+        local kg = tonumber(petKg.Text) or 1
+        local age = tonumber(petAge.Text) or 1
+        Spawner.SpawnPet(petName.Text, kg, age)
+    end
+end)
+
+-- Seed Tab
+local seedFrame = petFrame:Clone()
+seedFrame.Parent = mainFrame
+tabFrames["Seed"] = seedFrame
+for _,c in pairs(seedFrame:GetChildren()) do c:Destroy() end
+
+local seedBox = Instance.new("TextBox", seedFrame)
+seedBox.Size = UDim2.new(1,0,0,25)
+seedBox.PlaceholderText = "Seed Name"
+seedBox.BackgroundColor3 = Color3.fromRGB(90,0,130)
+seedBox.TextSize = 14
+seedBox.TextColor3 = Color3.fromRGB(255,255,255)
+
+local seedSpawn = Instance.new("TextButton", seedFrame)
+seedSpawn.Size = UDim2.new(0.48,0,0,25)
+seedSpawn.Position = UDim2.new(0,0,0,35)
+seedSpawn.Text = "Spawn Seed"
+seedSpawn.BackgroundColor3 = Color3.fromRGB(150,0,200)
+seedSpawn.TextColor3 = Color3.fromRGB(255,255,255)
+seedSpawn.TextSize = 14
+
+seedSpawn.MouseButton1Click:Connect(function()
+    if seedBox.Text ~= "" then
+        Spawner.SpawnSeed(seedBox.Text)
+    end
+end)
+
+local seedSpin = seedSpawn:Clone()
+seedSpin.Position = UDim2.new(0.52,0,0,35)
+seedSpin.Text = "Spin Seed"
+seedSpin.Parent = seedFrame
+
+seedSpin.MouseButton1Click:Connect(function()
+    if seedBox.Text ~= "" then
+        Spawner.Spin(seedBox.Text)
+    end
+end)
+
+-- Egg Tab
+local eggFrame = petFrame:Clone()
+eggFrame.Parent = mainFrame
+tabFrames["Egg"] = eggFrame
+for _,c in pairs(eggFrame:GetChildren()) do c:Destroy() end
+
+local eggBox = Instance.new("TextBox", eggFrame)
+eggBox.Size = UDim2.new(1,0,0,25)
+eggBox.PlaceholderText = "Egg Name"
+eggBox.BackgroundColor3 = Color3.fromRGB(90,0,130)
+eggBox.TextSize = 14
+eggBox.TextColor3 = Color3.fromRGB(255,255,255)
+
+local eggSpawn = Instance.new("TextButton", eggFrame)
+eggSpawn.Size = UDim2.new(1,0,0,25)
+eggSpawn.Position = UDim2.new(0,0,0,35)
+eggSpawn.Text = "Spawn Egg"
+eggSpawn.BackgroundColor3 = Color3.fromRGB(150,0,200)
+eggSpawn.TextColor3 = Color3.fromRGB(255,255,255)
+eggSpawn.TextSize = 14
+
+eggSpawn.MouseButton1Click:Connect(function()
+    if eggBox.Text ~= "" then
+        Spawner.SpawnEgg(eggBox.Text)
+    end
+end)
+
+-- Tab switching
+for tabName,btn in pairs(tabButtons) do
+    btn.MouseButton1Click:Connect(function()
+        switchTab(tabName)
+    end)
+end
+
+-- Key system
+keyBtn.MouseButton1Click:Connect(function()
+    if keyBox.Text == "Skibbers" then
+        keyFrame.Visible = false
+        mainFrame.Visible = true
+        switchTab("Pet")
+    else
+        keyBox.Text = "âŒ Wrong Key"
+    end
+end)
